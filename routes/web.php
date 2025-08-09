@@ -20,7 +20,7 @@ Route::middleware("auth")->group(function() {
   Route::post("/logout", [AuthController::class, "logout"])->name("logout");
 });
 
-Route::prefix("admin")->middleware("auth")->group(function() {
+Route::prefix("admin")->middleware(["auth", "is_admin"])->group(function() {
   Route::prefix("products")->controller(ProductsController::class)->group(function() {
     Route::get("/", "index")->name("admin.products");
     Route::get("/add-product", "add")->name("admin.products-add");

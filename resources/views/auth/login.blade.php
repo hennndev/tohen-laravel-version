@@ -16,7 +16,7 @@
           </p>
         </div>
       @endif
-      <div class="flex flex-col gap-1">
+      <div class="flex flex-col font-[400] text-[14px] text-[#000000] tracking-[0.5%] leading-[22px]">
         <label for="email">Email</label>
         <input 
           type="email"
@@ -29,6 +29,7 @@
             <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
         @enderror
       </div>
+
       <div class="flex flex-col gap-1">
         <label for="password">Password</label>
         <input 

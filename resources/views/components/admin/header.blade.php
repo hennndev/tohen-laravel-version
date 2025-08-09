@@ -2,9 +2,14 @@
   <h1 class="font-semibold text-lg text-[#111]">{{ $title }}</h1>
 
   <div class="flex items-center gap-4">
-    <div class="flex items-center p-2 border shadow-sm  border-gray-200 rounded-lg w-[300px]">
-      <x-heroicon-o-magnifying-glass class="size-5 mr-2"/>
-      <input type="text" placeholder="Search..." class="flex-1 outline-none">
+    <div x-data="{ search: '{{ request('search') }}' }" class="flex items-center p-2 border shadow-sm  border-gray-200 rounded-lg w-[300px]">
+      <x-heroicon-o-magnifying-glass class="cursor-pointer size-5 mr-2"/>
+      <input 
+        type="text" 
+        x-model="search"
+        placeholder="Search..." 
+        class="flex-1 outline-none"
+        x-on:keydown.enter="window.location = '?search=' + encodeURIComponent(search)">
     </div>
     <div class="p-2 border shadow-sm border-gray-200 rounded-lg">
       <x-heroicon-o-envelope class="size-5"/>

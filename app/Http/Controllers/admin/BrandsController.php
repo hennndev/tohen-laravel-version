@@ -10,9 +10,13 @@ use Illuminate\Validation\Rule;
 
 class BrandsController extends Controller
 {
-    public function index() {
+    public function index(Request $request) {
       $title = "Brands";
-      $brands = Brand::all();
+      $query = Brand::query();
+      if($request->filled("search")) {
+        $query->where("name", "like", "%" . $request->search . "%");
+      }
+      $brands = $query->paginate(10)->withQueryString();
       return view("admin/brands/index", compact("title", "brands"));
     }
 

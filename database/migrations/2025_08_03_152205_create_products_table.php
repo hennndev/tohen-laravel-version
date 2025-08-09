@@ -18,6 +18,8 @@ return new class extends Migration
             $table->integer("price");
             $table->integer("stocks");
             $table->text("description");
+            $table->foreignId("category_id")->constrained()->onUpdate("cascade");
+            $table->foreignId("brand_id")->constrained()->onUpdate("cascade");
         });
     }
 

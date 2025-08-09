@@ -11,9 +11,13 @@ use PhpParser\Node\Stmt\TryCatch;
 
 class CategoriesController extends Controller
 {
-    public function index() {
+    public function index(Request $request) {
       $title = "Categories";
-      $categories = Category::get();
+      $query = Category::query();
+      if($request->filled("search")) {
+        $query->where("name", "like", "%". $request->search . "%");
+      }
+      $categories = $query->paginate(10)->withQueryString();
       return view("admin/categories/index", compact("title", "categories"));
     }
 
